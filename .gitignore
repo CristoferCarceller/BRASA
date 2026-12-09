@@ -2,3 +2,4 @@
 data/
 entorno/
 *__pycache__
+cache/
