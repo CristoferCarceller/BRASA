@@ -1,4 +1,10 @@
 .env
 data/
 entorno/
+<<<<<<< Updated upstream
 *__pycache__
+=======
+*__pycache__
+*.key
+.vscode/
+>>>>>>> Stashed changes
