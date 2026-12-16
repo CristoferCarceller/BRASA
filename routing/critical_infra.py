@@ -1,8 +1,4 @@
-"""
-critical_infra.py — Hospitales, colegios y residencias del bbox piloto (OSM).
-
-Ejecutar desde la raíz del repo:  python routing/critical_infra.py
-"""
+"""critical_infra.py — Hospitales, colegios y residencias del bbox piloto (OSM)."""
 import sys
 from pathlib import Path
 

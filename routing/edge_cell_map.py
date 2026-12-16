@@ -1,14 +1,9 @@
-"""
-edge_cell_map.py — Cruce tramos de carretera x celdas de 375 m (contrato "edge_cell_map").
+""" edge_cell_map.py — Cruce tramos de carretera x celdas de 375 m (contrato "edge_cell_map").
 Rol: Grafos y Routing. Salida: PATHS["edge_cell_map"]
 Columnas: u, v, key, cell_id, length_m
-
 Necesita antes:
   - PATHS["road_graph"]  (python routing/build_graph.py)
-  - PATHS["grid_base"]   (lo genera Captura B / Datos Geoespaciales)
-
-Ejecutar desde la raíz del repo:  python routing/edge_cell_map.py
-"""
+  - PATHS["grid_base"]   (lo genera Captura B / Datos Geoespaciales)"""
 import sys
 from pathlib import Path
 

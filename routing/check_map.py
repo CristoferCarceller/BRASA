@@ -1,8 +1,6 @@
-"""
-check_map.py — Mapa de comprobación (PyDeck -> HTML): carreteras, infraestructuras y fuego/humo previstos.
+""" Mapa de comprobación (PyDeck -> HTML): carreteras, infraestructuras y fuego/humo previstos.
 Rol: Grafos y Routing. Usa predicciones reales si existen; si no, las simuladas (mock_predictions.py).
-Requiere antes: build_grid.py, build_graph.py, critical_infra.py, edge_cell_map.py, mock_predictions.py
-"""
+Requiere antes: build_grid.py, build_graph.py, critical_infra.py, edge_cell_map.py, mock_predictions.py """
 import sys
 import webbrowser
 from pathlib import Path

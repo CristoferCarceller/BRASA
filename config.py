@@ -6,9 +6,7 @@ Sistema Predictivo de Incendios Forestales y Evacuación Segura (ODS 3, 11, 13, 
 from pathlib import Path
 import pandas as pd
 
-# ==============================================================================
 # 1. TERRITORIO PILOTO Y SISTEMAS DE COORDENADAS
-# ==============================================================================
 REGION_NAME = "bejis_alto_palancia"
 
 # Coordenadas extremas en grados decimales (EPSG:4326) — Zona Bejís / Alto Palancia
@@ -28,17 +26,13 @@ CRS_METRICO = "EPSG:25830"  # ETRS89 / UTM zona 30N (metros reales en España)
 # Resolución espacial unificada (píxel nativo de satélites VIIRS)
 CELL_SIZE_M = 375
 
-# ==============================================================================
 # 2. VENTANA TEMPORAL (MODO REPLAY HISTÓRICO Y ENTRENAMIENTO)
-# ==============================================================================
 REPLAY_START_DATE = "2022-08-15"
 REPLAY_END_DATE = "2022-08-20"
 STEP_MINUTES = 15
 FORECAST_HORIZONS_H = [1, 3, 6]  # Horizontes de predicción: T+1h, T+3h, T+6h
 
-# ==============================================================================
 # 3. CONFIGURACIÓN DE FUENTES DE DATOS (APIs)
-# ==============================================================================
 # NASA FIRMS: Solo sensores VIIRS activos (375m) tras retirada de Terra MODIS en dic 2026
 FIRMS_SOURCES_LIVE = ["VIIRS_NOAA20_NRT", "VIIRS_NOAA21_NRT"]
 FIRMS_SOURCES_HIST = ["VIIRS_NOAA20_SP", "VIIRS_SNPP_SP"]
@@ -53,21 +47,19 @@ OPEN_METEO_VARS = [
     "precipitation",
 ]
 
-# ==============================================================================
+
 # 4. UMBRALES OPERATIVOS (ROUTING Y ALERTAS)
-# ==============================================================================
 UMBRAL_CORTE_FUEGO = 0.35       # Probabilidad > 0.35 -> carretera cortada (peso = inf)
 UMBRAL_HUMO_PM25 = 150.0        # PM2.5 > 150 µg/m³ -> penalización por toxicidad/visibilidad
 FACTOR_PENALIZACION_HUMO = 0.02 # Incremento de coste por cada µg/m³ sobre el umbral
 
 OSM_FACILITY_TAGS = {
-    "amenity": ["school", "hospital", "clinic", "nursing_home"],
-    "social_facility": ["nursing_home", "assisted_living"],
+    "amenity": ["school", "hospital", "clinic", "nursing_home", "kindergarten", "childcare"],
+    "social_facility": ["nursing_home", "assisted_living", "group_home"],
 }
 
-# ==============================================================================
+
 # 5. RUTAS DE ARCHIVOS COMPARTIDOS (DATA LAKEHOUSE LOCAL)
-# ==============================================================================
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 RAW_DIR = DATA_DIR / "raw"
@@ -92,9 +84,7 @@ PATHS = {
     "evacuation_routes": OUTPUT_DIR / "rutas_evacuacion.geojson",
 }
 
-# ==============================================================================
 # 6. CONTRATO DE DATOS ESTRICTO (COLUMNAS, TIPOS, CLAVES Y CRS)
-# ==============================================================================
 # Tipos abstractos soportados: "int", "float", "datetime", "geometry"
 
 DATA_CONTRACT = {

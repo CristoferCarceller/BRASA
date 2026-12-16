@@ -1,9 +1,7 @@
-"""
-mock_predictions.py — Predicciones FALSAS que cumplen el contrato "ml_predictions".
+"""Predicciones FALSAS que cumplen el contrato "ml_predictions".
 SOLO para desarrollar el routing mientras el equipo de ML no entrega las reales.
 Salida: data/outputs/predicciones_ml_mock.parquet (NO toca PATHS["ml_predictions"]).
-Requiere antes: python build_grid.py
-"""
+Requiere antes: python build_grid.py """
 import sys
 from pathlib import Path
 
