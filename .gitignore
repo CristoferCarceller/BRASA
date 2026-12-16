@@ -3,3 +3,4 @@ data/
 entorno/
 *__pycache__
 *.key
+.vscode/
