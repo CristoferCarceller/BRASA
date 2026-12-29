@@ -29,6 +29,7 @@ def request_api(
     json: Optional[Any] = None,
     headers: Optional[Mapping[str, str]] = None,
     timeout: float = 30,
+    response_format: str = "json",
     api_key_location: str = "header",
     api_key_header: str = "X-API-Key",
     api_key_parameter: str = "api_key",
@@ -44,6 +45,8 @@ def request_api(
         )
     if api_key_location not in {"header", "query", "path"}:
         raise ValueError("api_key_location debe ser 'header', 'query' o 'path'.")
+    if response_format not in {"json", "content"}:
+        raise ValueError("response_format debe ser 'json' o 'content'.")
 
     url_variable, key_variable, key_required = API_CONFIGS[api_name]
     base_url = os.getenv(url_variable, "").strip()
@@ -87,4 +90,6 @@ def request_api(
         timeout=timeout,
     )
     response.raise_for_status()
+    if response_format == "content":
+        return response.content
     return response.json()
