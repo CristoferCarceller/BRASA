@@ -5,3 +5,4 @@ shapely>=2.0
 pyarrow>=14.0
 python-dotenv>=1.0
 requests>=2.31
+pyproj>=3.6
